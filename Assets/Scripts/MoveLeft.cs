@@ -1,3 +1,4 @@
+using Unity.Multiplayer.PlayMode;
 using UnityEngine;
 
 public class MoveLeft : MonoBehaviour
@@ -5,6 +6,8 @@ public class MoveLeft : MonoBehaviour
     public float speed = 10f;
 
     private float leftBound = -15;
+
+    
 
     private PlayerController playerController;
 
@@ -16,6 +19,11 @@ public class MoveLeft : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        float currentSpeed = speed;
+        if (PlayerController.isDashing)
+        {
+            currentSpeed = speed * 2;
+        }
         if (!playerController.gameOver)
         {
             transform.Translate(Vector3.left * Time.deltaTime * speed);

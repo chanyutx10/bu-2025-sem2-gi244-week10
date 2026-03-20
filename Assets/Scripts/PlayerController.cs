@@ -17,8 +17,12 @@ public class PlayerController : MonoBehaviour
 
     private Animator playerAnim;
     private AudioSource playerAudio;
-
     public bool gameOver = false;
+
+    private int jumpcount = 0;
+    public int maxjump = 2;
+
+    public static bool isDashing = false;
 
     void Awake()
     {
@@ -40,13 +44,25 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (jumpAction.triggered && isOnGround && !gameOver)
+        if (jumpAction.triggered && !gameOver)
         {
             rb.AddForce(jumpForce * Vector3.up, ForceMode.Impulse);
+
+            jumpcount++;
+
             isOnGround = false;
             playerAnim.SetTrigger("Jump_trig");
             dirtParticle.Stop();
             playerAudio.PlayOneShot(jumpSfx);
+
+        }
+        if (Input.GetKey(KeyCode.LeftShift))
+        {
+            isDashing = true;
+        }
+        else
+        {
+            isDashing = false;
         }
     }
 
@@ -54,6 +70,7 @@ public class PlayerController : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Ground"))
         {
+            jumpcount = 0;
             isOnGround = true;
             dirtParticle.Play();
         }
