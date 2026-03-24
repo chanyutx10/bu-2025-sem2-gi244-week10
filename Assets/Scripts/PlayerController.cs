@@ -46,7 +46,7 @@ public class PlayerController : MonoBehaviour
         gameOver = false;
     }
 
-    // Update is called once per frame
+    // Update is called once per framee
     void Update()
     {
         if (dashAction != null)
