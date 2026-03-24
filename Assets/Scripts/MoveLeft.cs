@@ -2,23 +2,29 @@ using UnityEngine;
 
 public class MoveLeft : MonoBehaviour
 {
-    public float speed = 10f;
-
+    public float speed = 30;
+    private PlayerController playerControllerScript;
     private float leftBound = -15;
 
-    private PlayerController playerController;
-
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        playerController = GameObject.Find("Player").GetComponent<PlayerController>();
+        playerControllerScript = GameObject.Find("Player").GetComponent<PlayerController>();
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (!playerController.gameOver)
+        if (playerControllerScript.gameOver == false)
         {
-            transform.Translate(Vector3.left * Time.deltaTime * speed);
+            float currentSpeed = speed;
+
+            if (playerControllerScript.isDashing)
+            {
+                currentSpeed = speed * 2;
+            }
+
+            transform.Translate(Vector3.left * Time.deltaTime * currentSpeed);
         }
 
         if (transform.position.x < leftBound && gameObject.CompareTag("Obstacle"))
@@ -27,3 +33,4 @@ public class MoveLeft : MonoBehaviour
         }
     }
 }
+
